@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When k=1 the original strong tournament itself supplies the sole class.",
+      "clause": "count",
+      "conclusion": "The conclusion provides reachability separately in every one of the k classes.",
+      "definitions": "Fin k is the full label set for the k requested factors.",
+      "dependencies": "A proof uses the positivity guard and ordinary finite reachability without a hidden bound on order.",
+      "hypotheses": "The explicit guard 1≤k retains the positive-number convention of k-arc-strong.",
+      "nonvacuity": "A directed triangle is a strongly connected test tournament at k=1.",
+      "quantifiers": "The target quantifies over every natural number k at least one and each finite tournament.",
+      "scope_and_credit": "This is the unrestricted number of classes in the opening Bang-Jensen and Yeo conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two there is one arc and strong connectivity fails.",
+      "clause": "tournament",
+      "conclusion": "The conclusion partitions the declared arc relation rather than edges of a general digraph.",
+      "definitions": "No loops and exactly one arc between each distinct pair encode a tournament.",
+      "dependencies": "The arc axioms are encoded locally and require no external graph-model equivalence.",
+      "hypotheses": "The equivalence with the negated reverse arc excludes both absent and double arcs.",
+      "nonvacuity": "A directed triangle supplies a loopless orientation with one direction per pair.",
+      "quantifiers": "Both finite vertex quantifiers range over all vertices and all nonequal ordered pairs.",
+      "scope_and_credit": "The opening problem is stated for tournaments; the stronger connectivity theorem for general digraphs is separate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty deletion set is included at every positive k, testing original strong connectivity.",
+      "clause": "delete",
+      "conclusion": "The resulting graph must keep paths between each ordered pair of vertices.",
+      "definitions": "Only pairs that are arcs affect the surviving relation when a set is deleted.",
+      "dependencies": "Allowing nonarcs in the deletion set is equivalent by intersecting with the actual arc set.",
+      "hypotheses": "The size bound is strict, so deletions of exactly k arcs need not preserve connectivity.",
+      "nonvacuity": "In a regular five-vertex tournament no deletion of one arc can exhaust a directed cut of size at least two.",
+      "quantifiers": "Every finite set of ordered pairs with cardinality strictly below k is tested.",
+      "scope_and_credit": "This is the standard arc-connectivity premise used both in the conjecture and the 37k special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-length path verifies self-reachability without assuming a loop.",
+      "clause": "reach",
+      "conclusion": "Strong connectivity is tested globally, rather than just on vertices incident to a selected arc.",
+      "definitions": "Reflexive transitive closure supplies the directed path relation with equality allowed.",
+      "dependencies": "The resulting closure does not include reverse arcs unless they are realized by directed paths.",
+      "hypotheses": "Each edge of a path must be present in the original arc relation and pass the stated deletion or color filter.",
+      "nonvacuity": "The directed triangle has a directed path for every ordered pair.",
+      "quantifiers": "Every pair of original vertices is covered after deletion and again as applicable in each output class.",
+      "scope_and_credit": "The reachability construct matches spanning strong subdigraphs throughout the assigned source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k=1 every actual arc can be assigned the single label.",
+      "clause": "partition",
+      "conclusion": "Once disjoint strong spanning factors exist, extra arcs can be put in a class without destroying strong connectivity.",
+      "definitions": "Each actual arc receives one value of Fin k, so the selected arc sets are disjoint and exhaustive.",
+      "dependencies": "The arc predicate filters nonarcs, whose arbitrary labels have no mathematical effect.",
+      "hypotheses": "The hypotheses retain arc survival for every deletion size below k.",
+      "nonvacuity": "The cyclic regular tournament on five vertices admits the two classes checked in the review.",
+      "quantifiers": "The witness is a single label assignment for all ordered pairs and all k classes.",
+      "scope_and_credit": "The general Lean encoding uses variable k, while the credited partial Open Math Agents argument handles k=2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton permits reflexive paths in every class without introducing loops.",
+      "clause": "spanning",
+      "conclusion": "Directed paths on V establish strong connectivity of each spanning subdigraph.",
+      "definitions": "The color supplements the arc relation on the same type V for every class.",
+      "dependencies": "No subgraph coercion is used that could silently drop isolated vertices.",
+      "hypotheses": "No hypothesis removes a vertex on the basis of its degree in a particular class.",
+      "nonvacuity": "The five-vertex two-cycle decomposition visits all vertices in each class.",
+      "quantifiers": "For each class i the target ranges over every original vertex u and v.",
+      "scope_and_credit": "The retained vertex domain is the spanning condition in the source conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tournament with two vertices and one arc is not strong in that class.",
+      "clause": "strong",
+      "conclusion": "For each class the two-way path condition follows by testing both orders of a pair.",
+      "definitions": "The arc filter combines adjacency with the condition that the ordered pair has label i.",
+      "dependencies": "The closure is on the filtered directed relation, without an extra bound on path lengths.",
+      "hypotheses": "Undirected or weak reachability is not substituted for strong connectivity.",
+      "nonvacuity": "A directed cycle on all vertices verifies the specified closure directly.",
+      "quantifiers": "The conclusion requires reachability for all ordered pairs separately for each class.",
+      "scope_and_credit": "This is the strong condition in the opening conjecture and the semidegree theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6187fde935c4d05d0f215dd292d2a42f2c9763ea3cd90fb1c118c2c18c1caa6c",
+  "repository": "lean4human/L4H-20270101-183829-73D9-StrongSpanningDecompositionsOfTournaments",
+  "reviewer_operation": "site-review-CRg4OUVpi3P7duZfL49kUpTSszQzSu-ZUbnzW9qtYP4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening conjecture is stated for every positive k, with strong connectivity after any deletion of fewer than k arcs. The class witness requires paths between all vertices in each arc color and includes any unused arcs by coloring them. The following findings check the quantifiers, domain, exact hypotheses, conclusion, boundary behavior and attribution of this frozen statement.",
+  "source_digest": "437bc1fd04db245d20221763db6f31b08095120cc5a9badc36c01d84d439c155",
+  "target_id": "proposition"
+}

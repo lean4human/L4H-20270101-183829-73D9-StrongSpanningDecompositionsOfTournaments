@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b5228183895fc4f29bebdea2f1940dc6e21e53126c993296f9eddd5e05c4e470",
-      "source": {
-        "revision": "3be5e1baf34ee07e9e539218f8bfbc83908fa3ff",
-        "path": "README.md",
-        "sha256": "437bc1fd04db245d20221763db6f31b08095120cc5a9badc36c01d84d439c155",
-        "authors": [
-          "Jørgen Bang-Jensen",
-          "Anders Yeo"
-        ],
-        "locator": "Open Problem Garden 47651, opening conjecture",
-        "prior_credit": "Jørgen Bang-Jensen and Anders Yeo posed the conjecture. Zhou, Bang-Jensen and Gao proved it at sufficiently large orders for each fixed number of parts. Bang-Jensen, Jian, Lu and Wang require three times the arc connectivity for general digraphs. The cited Open Math Agents file by @rongou credits @LAPRAI for the statement and @kaitsbox37-pixel for the reduction. Its example has exactly two color classes. This submission extends that encoding to a variable number of classes."
-      },
       "reading": {
         "en": {
           "statement": "Let $k\\ge 1$ be an integer. If a tournament remains strongly connected after deleting any set of fewer than $k$ arcs, can its arcs be partitioned into $k$ classes, each forming a strongly connected spanning subdigraph?",
@@ -36,7 +23,44 @@
           "title": "竞赛图的强连通生成子图分解",
           "value": "猜想覆盖每一种顶点数，也包括渐近结果没有覆盖的小规模竞赛图。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "One part recovers strong connectivity. The empty and one-vertex conventions add only vacuous or reflexive reachability.",
+        "correspondence": {
+          "conclusion": "All arcs of each color give strong connectivity on the original vertex set.",
+          "correspondence": "Each ordered pair has one color. Only arcs are used. Nonarcs in a deletion set have no effect and can be removed from it. Reachability permits a path of length zero at the same vertex.",
+          "definitions": "The arc relation is irreflexive and chooses exactly one orientation of each unordered pair.",
+          "hypotheses": "Removing any set of fewer than the prescribed number of arcs preserves reachability between every ordered pair of vertices.",
+          "reviewer": "site-review-CRg4OUVpi3P7duZfL49kUpTSszQzSu-ZUbnzW9qtYP4",
+          "scope": "No size threshold or minimum semidegree beyond the given connectivity assumption.",
+          "source_statement": "Let $k\\ge 1$ be an integer. If a tournament remains strongly connected after deleting any set of fewer than $k$ arcs, can its arcs be partitioned into $k$ classes, each forming a strongly connected spanning subdigraph?"
+        },
+        "dependencies": "Finite types, finite sets of ordered pairs, finite colors and reflexive transitive closure.",
+        "domains": "All finite tournaments and every positive integer number of parts.",
+        "evidence": {
+          "audit_sha256": "5c188d941bca4a2d18ae6731a0169500256de75f9d4c6a1a9b9a01636e258c31",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6187fde935c4d05d0f215dd292d2a42f2c9763ea3cd90fb1c118c2c18c1caa6c"
+        },
+        "nonvacuity": "The cyclic tournament on three vertices is strongly connected and admits one part.",
+        "preparer": "site-publication-3be5e1baf34ee07e9e539218f8bfbc83908fa3ff",
+        "reviewer": "site-review-CRg4OUVpi3P7duZfL49kUpTSszQzSu-ZUbnzW9qtYP4",
+        "source_sha256": "437bc1fd04db245d20221763db6f31b08095120cc5a9badc36c01d84d439c155",
+        "target_digest": "b5228183895fc4f29bebdea2f1940dc6e21e53126c993296f9eddd5e05c4e470"
+      },
+      "source": {
+        "authors": [
+          "Jørgen Bang-Jensen",
+          "Anders Yeo"
+        ],
+        "locator": "Open Problem Garden 47651, opening conjecture",
+        "path": "README.md",
+        "prior_credit": "Jørgen Bang-Jensen and Anders Yeo posed the conjecture. Zhou, Bang-Jensen and Gao proved it at sufficiently large orders for each fixed number of parts. Bang-Jensen, Jian, Lu and Wang require three times the arc connectivity for general digraphs. The cited Open Math Agents file by @rongou credits @LAPRAI for the statement and @kaitsbox37-pixel for the reduction. Its example has exactly two color classes. This submission extends that encoding to a variable number of classes.",
+        "revision": "3be5e1baf34ee07e9e539218f8bfbc83908fa3ff",
+        "sha256": "437bc1fd04db245d20221763db6f31b08095120cc5a9badc36c01d84d439c155"
+      },
+      "state": "ready",
+      "target_digest": "b5228183895fc4f29bebdea2f1940dc6e21e53126c993296f9eddd5e05c4e470"
     }
   }
 }
