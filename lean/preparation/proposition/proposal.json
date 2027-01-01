@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "k-arc-strong",
+      "id": "count",
+      "lean_fragment": "1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tournament",
+      "id": "tournament",
+      "lean_fragment": "(∀ u v, u ≠ v → (A u v ↔ ¬ A v u))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k-arc-strong",
+      "id": "delete",
+      "lean_fragment": "F.card < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k-arc-strong",
+      "id": "reach",
+      "lean_fragment": "Relation.ReflTransGen (fun a b => A a b ∧ (a, b) ∉ F) u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "decomposes into k",
+      "id": "partition",
+      "lean_fragment": "∃ c : V → V → Fin k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "spanning strong digraphs",
+      "id": "spanning",
+      "lean_fragment": "∀ (i : Fin k) (u v : V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "strong digraphs",
+      "id": "strong",
+      "lean_fragment": "Relation.ReflTransGen (fun a b => A a b ∧ c a b = i) u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3be5e1baf34ee07e9e539218f8bfbc83908fa3ff",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture would give a decomposition at every order, including the small orders left out by the asymptotic result.",
+      "credit": "Jørgen Bang-Jensen and Anders Yeo posed the conjecture. Zhou, Bang-Jensen and Gao proved it at sufficiently large orders for each fixed number of parts. Bang-Jensen, Jian, Lu and Wang require three times the arc connectivity for general digraphs. The cited Open Math Agents file by @rongou credits @LAPRAI for the statement and @kaitsbox37-pixel for the reduction. Its example has exactly two color classes. This submission extends that encoding to a variable number of classes.",
+      "motivation": "Can resilience to arc deletions guarantee several independent sets of routes through all the vertices?",
+      "statement": "Let $k\\ge 1$ be an integer. If a tournament remains strongly connected after deleting any set of fewer than $k$ arcs, can its arcs be partitioned into $k$ classes, each forming a strongly connected spanning subdigraph?",
+      "title": "Strong spanning decompositions of tournaments"
+    },
+    "zh": {
+      "contribution": "猜想覆盖每一种顶点数，也包括渐近结果没有覆盖的小规模竞赛图。",
+      "credit": "Jørgen Bang-Jensen 和 Anders Yeo 提出猜想。Zhou、Bang-Jensen 和 Gao 证明了份数固定且顶点数充分大的情形。Bang-Jensen、Jian、Lu 和 Wang 对一般有向图的结果要求三倍的弧连通度。所引 Open Math Agents 文件由 @rongou 编写，题面署名 @LAPRAI，归约署名 @kaitsbox37-pixel。该文件的例子固定使用两种颜色。本稿将这种表示推广到任意给定的正整数种颜色。",
+      "motivation": "删去少量弧仍能互通，能否保证有多组互不共用弧的通路覆盖全部顶点？",
+      "statement": "设 $k\\ge 1$ 为整数。一张竞赛图删去任意少于 $k$ 条弧后仍强连通。能否将其全部弧分成 $k$ 类，使每一类都构成强连通生成子图？",
+      "title": "竞赛图的强连通生成子图分解"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-183829-73D9-StrongSpanningDecompositionsOfTournaments",
+  "review_scope": {
+    "boundary_cases": "One part recovers strong connectivity. The empty and one-vertex conventions add only vacuous or reflexive reachability.",
+    "correspondence": {
+      "conclusion": "All arcs of each color give strong connectivity on the original vertex set.",
+      "correspondence": "Each ordered pair has one color. Only arcs are used. Nonarcs in a deletion set have no effect and can be removed from it. Reachability permits a path of length zero at the same vertex.",
+      "definitions": "The arc relation is irreflexive and chooses exactly one orientation of each unordered pair.",
+      "hypotheses": "Removing any set of fewer than the prescribed number of arcs preserves reachability between every ordered pair of vertices.",
+      "reviewer": "site-review-CRg4OUVpi3P7duZfL49kUpTSszQzSu-ZUbnzW9qtYP4",
+      "scope": "No size threshold or minimum semidegree beyond the given connectivity assumption.",
+      "source_statement": "Let $k\\ge 1$ be an integer. If a tournament remains strongly connected after deleting any set of fewer than $k$ arcs, can its arcs be partitioned into $k$ classes, each forming a strongly connected spanning subdigraph?"
+    },
+    "dependencies": "Finite types, finite sets of ordered pairs, finite colors and reflexive transitive closure.",
+    "domains": "All finite tournaments and every positive integer number of parts.",
+    "nonvacuity": "The cyclic tournament on three vertices is strongly connected and admits one part.",
+    "preparer": "site-publication-3be5e1baf34ee07e9e539218f8bfbc83908fa3ff",
+    "reviewer": "site-review-CRg4OUVpi3P7duZfL49kUpTSszQzSu-ZUbnzW9qtYP4",
+    "source_sha256": "437bc1fd04db245d20221763db6f31b08095120cc5a9badc36c01d84d439c155",
+    "target_digest": "b5228183895fc4f29bebdea2f1940dc6e21e53126c993296f9eddd5e05c4e470"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jørgen Bang-Jensen",
+      "Anders Yeo"
+    ],
+    "locator": "Open Problem Garden 47651, opening conjecture",
+    "path": "README.md",
+    "prior_credit": "Jørgen Bang-Jensen and Anders Yeo posed the conjecture. Zhou, Bang-Jensen and Gao proved it at sufficiently large orders for each fixed number of parts. Bang-Jensen, Jian, Lu and Wang require three times the arc connectivity for general digraphs. The cited Open Math Agents file by @rongou credits @LAPRAI for the statement and @kaitsbox37-pixel for the reduction. Its example has exactly two color classes. This submission extends that encoding to a variable number of classes.",
+    "revision": "3be5e1baf34ee07e9e539218f8bfbc83908fa3ff",
+    "sha256": "437bc1fd04db245d20221763db6f31b08095120cc5a9badc36c01d84d439c155"
+  },
+  "source_digest": "437bc1fd04db245d20221763db6f31b08095120cc5a9badc36c01d84d439c155",
+  "sources": {
+    "README.md": {
+      "sha256": "437bc1fd04db245d20221763db6f31b08095120cc5a9badc36c01d84d439c155"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Card\nimport Mathlib.Logic.Equiv.Fin.Rotate\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (A : V → V → Prop) (k : ℕ), 1 ≤ k →\n    (∀ v, ¬ A v v) →\n    (∀ u v, u ≠ v → (A u v ↔ ¬ A v u)) →\n    (∀ F : Finset (V × V), F.card < k →\n      ∀ u v, Relation.ReflTransGen (fun a b => A a b ∧ (a, b) ∉ F) u v) →\n    ∃ c : V → V → Fin k, ∀ (i : Fin k) (u v : V),\n      Relation.ReflTransGen (fun a b => A a b ∧ c a b = i) u v\n",
+    "state": "preparing",
+    "target_digest": "b5228183895fc4f29bebdea2f1940dc6e21e53126c993296f9eddd5e05c4e470"
+  },
+  "target_id": "proposition"
+}
